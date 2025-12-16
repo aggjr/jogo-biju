@@ -1,0 +1,144 @@
+.board-container {
+    /* Removed individual viewport sizing here because it's now wrapped in flex layout */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Background handled by parent main-content */
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 4px;
+    /* Responsive square logic */
+    width: 90vmin;
+    height: 90vmin;
+    /* If side-by-side with sidebar, vmin might be too big if width < height. 
+       Let's use a calc or max-size */
+    max-width: 95vh;
+    max-height: 95vh;
+
+    background-color: #ecf0f1;
+    border: 8px solid #34495e;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.board-space {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    position: relative;
+    padding: 2px;
+}
+
+/* Custom Start Space Styles */
+.start-space {
+    background-color: white !important;
+    /* Force white background for clarity */
+}
+
+.start-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+}
+
+.start-logo {
+    width: 80%;
+    max-height: 50%;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.start-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 2px;
+}
+
+.start-bonus {
+    font-size: 0.65rem;
+    color: #27ae60;
+    /* Green for "Gain" */
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+/* Custom Image Space Styles */
+.image-space {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.image-content {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-start;
+    /* Text at Top */
+    justify-content: center;
+    /* Center Horizontally */
+    padding-top: 5px;
+    /* Spacing from top edge */
+}
+
+.image-label {
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent box for readability */
+    color: white;
+    width: 90%;
+    /* Allow some margin */
+    border-radius: 4px;
+    /* Rounded corners */
+    font-size: 0.75rem;
+    /* Slightly larger */
+    padding: 4px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px black;
+
+    /* Text Wrap Logic */
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Coloring Corners distinctively if needed */
+.board-space:nth-child(6),
+/* Top Right */
+.board-space:nth-child(11),
+/* Bottom Right */
+.board-space:nth-child(16)
+
+/* Bottom Left */
+    {
+    background-color: #f1c40f;
+}
+
+.board-center {
+    grid-area: 2 / 2 / 6 / 6;
+    /* Spans inner 4x4 area */
+    background-color: #dff9fb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    color: #2c3e50;
+}
